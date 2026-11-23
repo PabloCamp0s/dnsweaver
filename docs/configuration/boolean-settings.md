@@ -46,6 +46,7 @@ Write each as `DNSWEAVER_{NAME}_` followed by the key, where `{NAME}` is the ins
 | `DNSWEAVER_{NAME}_ADOPT_EXISTING_ALLOW_OVERRIDES` | `false` | Let workload labels turn adoption on for this provider instance. | Same as 4.0 |
 | `DNSWEAVER_{NAME}_TLS_SKIP_VERIFY` | `false` | Skip TLS certificate verification for this provider. Prefer a CA file. | Accepts the 4.0 spellings. If the effective value is invalid, `--validate` warns and can succeed. At startup, dnsweaver queues the affected provider for retry. |
 | `DNSWEAVER_{NAME}_INSECURE_SKIP_VERIFY` | `false` | Deprecated alias of TLS_SKIP_VERIFY. | Accepts the 4.0 spellings. If the effective value is invalid, `--validate` warns and can succeed. At startup, dnsweaver queues the affected provider for retry. |
+| `DNSWEAVER_{NAME}_API_TLS_SKIP_VERIFY` | `false` | Traefik source (`DNSWEAVER_SOURCE_{NAME}_API_TLS_SKIP_VERIFY`): skip TLS certificate verification for the API. | Same spellings as 4.0; any other value is ignored and the default stays |
 | `DNSWEAVER_{NAME}_PROXIED` | `true` | Cloudflare: proxy new records through Cloudflare. | True for `true`, `1`, `yes`, `on`; any other value is false |
 | `DNSWEAVER_{NAME}_AUTO_HTTPS_RECORDS` | `true` | Technitium: create a companion HTTPS record next to each address record. | True for `true`, `1`; any other value is false |
 | `DNSWEAVER_{NAME}_USE_TCP` | `false` | RFC 2136: send updates over TCP instead of UDP. | True for `true`, `1`; any other value is false |
