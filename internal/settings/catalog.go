@@ -197,6 +197,11 @@ var (
 		Description: "Deprecated alias of TLS_SKIP_VERIFY.",
 		Legacy:      readingLikeFour0(),
 	})
+	SourceAPITLSSkipVerify = define(Spec{
+		Name: "API_TLS_SKIP_VERIFY", Scope: ScopeInstance, Default: false,
+		Description: "Traefik source (`DNSWEAVER_SOURCE_{NAME}_API_TLS_SKIP_VERIFY`): skip TLS certificate verification for the API.",
+		Legacy:      readingKeepDefault(),
+	})
 	Proxied = define(Spec{
 		Name: "PROXIED", Scope: ScopeInstance, AppliesTo: "cloudflare", Default: true,
 		Description: "Cloudflare: proxy new records through Cloudflare.",
