@@ -16,6 +16,9 @@ type extractedClaims struct {
 	CollapsedTTLs map[*source.Hostname][]int
 	Unique        map[string]*source.Hostname
 	Complete      bool
+	// PendingOnly is true when Complete is false only because discovery
+	// sources are deliberately waiting (source.ErrDiscoveryPending).
+	PendingOnly bool
 }
 
 func (r *Reconciler) extractClaims(ctx context.Context, workloads []workload.Workload, result *Result) extractedClaims {
@@ -55,9 +58,11 @@ func (r *Reconciler) extractClaims(ctx context.Context, workloads []workload.Wor
 		}
 	}
 
-	fileHostnames, complete := r.sources.DiscoverAllWithStatus(ctx)
+	workloadsComplete := extracted.Complete
+	fileHostnames, complete, pendingOnly := r.sources.DiscoverAllWithState(ctx)
 	if !complete {
 		extracted.Complete = false
+		extracted.PendingOnly = workloadsComplete && pendingOnly
 	}
 	validFiles := r.validateClaims(fileHostnames, "", true, result)
 	for _, claim := range selectClaimsWithinWorkload(validFiles, extracted.CollapsedTTLs) {
